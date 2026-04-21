@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One-Thing Planner 2026 — Built For ADHD Brains</title>
+<style>
+  :root {
+    --bg: #F2EDF7;
+    --surface: #FFFFFF;
+    --ink: #1E1B2E;
+    --muted: #67607A;
+    --line: #E1D9EC;
+    --accent: #7A5AF8;
+    --accent-2: #B1A1F0;
+    --accent-soft: #E8E1F8;
+    --warm: #F4B187;
+    --mint: #A6E4C7;
+    --pink: #F7B6D0;
+    --yellow: #FCE08C;
+    --card-1: #F6ECFD;
+    --card-2: #E8F7EF;
+    --card-3: #FFF1E8;
+    --card-4: #FDE8EF;
+    --shadow: 0 12px 40px -12px rgba(122, 90, 248, 0.25);
+    --display: "Fraunces", "Georgia", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+  body.theme-adhd-focus {
+    --bg: #FAF4E9;
+    --surface: #FFFDF7;
+    --ink: #2E2416;
+    --muted: #7A6B4E;
+    --line: #EBE0C7;
+    --accent: #E76F51;
+    --accent-2: #F4A58C;
+    --accent-soft: #FCE4DC;
+    --warm: #F4B187;
+    --card-1: #FFEEDF;
+    --card-2: #FFF6E0;
+    --card-3: #FCE4DC;
+    --card-4: #FFF0D9;
+  }
+  body.theme-adhd-energy {
+    --bg: #FFFBE7;
+    --surface: #FFFFFE;
+    --ink: #1B2A19;
+    --muted: #596A4D;
+    --line: #E0E7B6;
+    --accent: #69A342;
+    --accent-2: #A6CF6A;
+    --accent-soft: #E4F0CC;
+    --warm: #F6C945;
+    --card-1: #E9F4D4;
+    --card-2: #FFF1B3;
+    --card-3: #FFE3C2;
+    --card-4: #E4F0CC;
+  }
+  body.theme-adhd-dark {
+    --bg: #12151E;
+    --surface: #1C2030;
+    --ink: #F0ECF9;
+    --muted: #A8A4BC;
+    --line: #2E334A;
+    --accent: #B196FF;
+    --accent-2: #DDD0FF;
+    --accent-soft: #2A2640;
+    --warm: #FFB080;
+    --card-1: #252740;
+    --card-2: #1F2E30;
+    --card-3: #2E2530;
+    --card-4: #2B2640;
+    --shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 30px 24px 60px;
+    transition: background .3s ease, color .3s ease;
+    background-image:
+      radial-gradient(circle at 10% 0%, var(--accent-soft) 0%, transparent 40%),
+      radial-gradient(circle at 95% 30%, var(--pink) 0%, transparent 35%),
+      radial-gradient(circle at 20% 95%, var(--mint) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+  body.theme-adhd-dark {
+    background-image:
+      radial-gradient(circle at 10% 0%, rgba(177, 150, 255, 0.12) 0%, transparent 40%),
+      radial-gradient(circle at 95% 30%, rgba(247, 182, 208, 0.08) 0%, transparent 35%),
+      radial-gradient(circle at 20% 95%, rgba(166, 228, 199, 0.08) 0%, transparent 40%);
+  }
+
+  .topbar {
+    max-width: 960px;
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -.3px;
+  }
+  .brand span { color: var(--accent); font-style: italic; }
+
+  .theme-switcher {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: var(--surface);
+    padding: 10px 16px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .theme-switcher small {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-right: 2px;
+  }
+  .swatch {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform .15s, border-color .15s;
+    box-shadow: inset 0 -2px 4px rgba(0,0,0,.12);
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch.active {
+    border-color: var(--ink);
+    transform: scale(1.15);
+  }
+  .swatch-adhd-calm { background: linear-gradient(135deg, #E8E1F8 0%, #7A5AF8 100%); }
+  .swatch-adhd-focus { background: linear-gradient(135deg, #FFEEDF 0%, #E76F51 100%); }
+  .swatch-adhd-energy { background: linear-gradient(135deg, #FFF1B3 0%, #69A342 100%); }
+  .swatch-adhd-dark { background: linear-gradient(135deg, #1C2030 0%, #B196FF 100%); }
+
+  .date-display {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .section-chips {
+    max-width: 960px;
+    margin: 0 auto 30px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 2px 10px;
+    scrollbar-width: thin;
+  }
+  .section-chips::-webkit-scrollbar { height: 4px; }
+  .section-chips::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+  .chip {
+    flex: 0 0 auto;
+    padding: 10px 20px;
+    border-radius: 99px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background .15s, color .15s, transform .15s;
+    white-space: nowrap;
+  }
+  .chip:hover { transform: translateY(-1px); color: var(--ink); }
+  .chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .nav-row {
+    max-width: 960px;
+    margin: 0 auto 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .dropdown {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--surface);
+    padding: 4px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .dd-btn {
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background .15s, color .15s;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+  }
+  .dd-btn:hover { background: var(--accent-soft); color: var(--ink); }
+  .dd-btn.active { background: var(--accent); color: #fff; }
+
+  .zine {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .hero-card {
+    background: var(--surface);
+    border-radius: 28px;
+    padding: 40px 44px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+    z-index: 0;
+  }
+  .hero-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero-card h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero-card h1 em { color: var(--accent); font-style: italic; }
+  .hero-input {
+    width: 100%;
+    background: var(--accent-soft);
+    border: 2px dashed var(--accent-2);
+    border-radius: 14px;
+    padding: 20px 24px;
+    font-family: var(--display);
+    font-size: 26px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .15s;
+    position: relative;
+  }
+  .hero-input:focus { border-style: solid; border-color: var(--accent); }
+  .hero-input::placeholder { color: var(--muted); font-style: italic; }
+  .hero-done {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    position: relative;
+    flex-wrap: wrap;
+  }
+  .hero-done button {
+    padding: 12px 24px;
+    border-radius: 99px;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  .hero-done button:hover { transform: translateY(-1px); }
+  .hero-done button.done { background: var(--mint); color: var(--ink); }
+  .hero-hint { color: var(--muted); font-size: 13px; font-style: italic; }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .mega-card {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .mega-card.bg-1 { background: var(--card-1); }
+  .mega-card.bg-2 { background: var(--card-2); }
+  .mega-card.bg-3 { background: var(--card-3); }
+  .mega-card.bg-4 { background: var(--card-4); }
+
+  .mega-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .mega-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .timer-display {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -2px;
+    text-align: center;
+    margin: 14px 0 16px;
+  }
+  .timer-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .timer-btn {
+    padding: 10px 16px;
+    border-radius: 99px;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .timer-btn:hover { background: var(--accent); color: #fff; }
+  .timer-btn.active { background: var(--accent); color: #fff; }
+
+  .wins-list {
+    list-style: none;
+    margin-top: 4px;
+  }
+  .wins-list li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 15px;
+  }
+  .wins-list li:last-child { border-bottom: none; }
+  .wins-list input[type="checkbox"] {
+    width: 22px; height: 22px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .wins-list input[type="text"] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    padding: 4px 0;
+  }
+  .wins-list input[type="text"]:focus { color: var(--accent); }
+  .wins-list .done { text-decoration: line-through; color: var(--muted); }
+
+  .brain-dump {
+    width: 100%;
+    background: transparent;
+    border: none;
+    resize: vertical;
+    min-height: 140px;
+    font-family: var(--display);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink);
+    outline: none;
+    margin-top: 4px;
+  }
+  .brain-dump::placeholder { color: var(--muted); font-style: italic; }
+
+  .streak-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .streak-day {
+    flex: 1;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 2px dashed var(--line);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    transition: background .15s, transform .15s;
+  }
+  .streak-day:hover { transform: scale(1.05); }
+  .streak-day.on {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    border-style: solid;
+  }
+
+  .energy-bar {
+    display: flex;
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .energy-cell {
+    flex: 1;
+    height: 38px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .energy-cell:hover { background: var(--accent-soft); }
+  .energy-cell.on { background: var(--accent); border-color: var(--accent); }
+  .energy-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .index-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  .index-card {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 24px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .index-card:nth-child(3n+1) { background: var(--card-1); }
+  .index-card:nth-child(3n+2) { background: var(--card-2); }
+  .index-card:nth-child(3n+3) { background: var(--card-3); }
+  .index-card:hover { transform: translateY(-3px); }
+  .index-card-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .index-card h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    margin-bottom: 8px;
+    letter-spacing: -.3px;
+  }
+  .index-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .intro-card {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 28px;
+    padding: 36px 40px;
+    box-shadow: var(--shadow);
+  }
+  .intro-card .intro-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: .85;
+    margin-bottom: 14px;
+  }
+  .intro-card h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 1.1;
+    margin-bottom: 14px;
+    letter-spacing: -.5px;
+  }
+  .intro-card p {
+    font-size: 16px;
+    line-height: 1.55;
+    opacity: .92;
+    max-width: 640px;
+  }
+
+  .footer-note {
+    max-width: 960px;
+    margin: 20px auto 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  @media (max-width: 800px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .index-grid { grid-template-columns: 1fr 1fr; }
+    .hero-card h1 { font-size: 34px; }
+    .timer-display { font-size: 56px; }
+    .hero-card { padding: 30px 24px; }
+  }
+  @media (max-width: 500px) {
+    .index-grid { grid-template-columns: 1fr; }
+    .section-chips { padding-left: 4px; }
+  }
+</style>
+</head>
+<body class="theme-adhd-calm">
+
+<div class="topbar">
+  <div class="brand">One-Thing <span>Planner</span> 2026</div>
+  <div class="theme-switcher">
+    <small>Theme</small>
+    <div class="swatch swatch-adhd-calm active" data-theme="theme-adhd-calm" title="Calm Lavender"></div>
+    <div class="swatch swatch-adhd-focus" data-theme="theme-adhd-focus" title="Focus Coral"></div>
+    <div class="swatch swatch-adhd-energy" data-theme="theme-adhd-energy" title="Energy Citrus"></div>
+    <div class="swatch swatch-adhd-dark" data-theme="theme-adhd-dark" title="Night Dark"></div>
+  </div>
+  <div class="date-display" id="dateDisplay"></div>
+</div>
+
+<div class="section-chips" id="sectionChips"></div>
+
+<div class="nav-row">
+  <div class="dropdown" id="monthDropdown"></div>
+  <div class="dropdown" id="weekDropdown"></div>
+</div>
+
+<div class="zine" id="zine"></div>
+
+<p class="footer-note">Saves to this browser · Works offline · Made for brains that wander</p>
+
+<script>
+  const SECTIONS = [
+    {key:"INDEX",        label:"Index"},
+    {key:"TODAY",        label:"Today"},
+    {key:"BRAIN",        label:"Brain Dump"},
+    {key:"FITNESS",      label:"Movement"},
+    {key:"WELLNESS",     label:"Self-Care"},
+    {key:"FINANCE",      label:"Money"},
+    {key:"PRODUCTIVITY", label:"Deep Work"},
+    {key:"TODO",         label:"Errands"},
+    {key:"STUDY",        label:"Learning"},
+    {key:"GOAL",         label:"Big Dreams"},
+    {key:"PROJECT",      label:"Projects"},
+    {key:"CHORES",       label:"Chores"},
+  ];
+  const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const WEEKS  = ["W01","W02","W03","W04","W05","W06","W07","W08","W09","W10","W11","W12","W13"];
+
+  const STORAGE_KEY = "planner2026-onething";
+  const state = loadState();
+  function loadState(){ try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e){ return {}; } }
+  function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function getKey() { return `${state.section||"INDEX"}::${state.month||currentMonth()}::${state.week||"W01"}`; }
+  function currentMonth(){ return MONTHS[new Date().getMonth()]; }
+  function currentWeek(){
+    const now = new Date();
+    const start = new Date(now.getFullYear(),0,1);
+    const diff = now - start;
+    const w = Math.min(12, Math.floor(diff / (7*24*3600*1000))) + 1;
+    return `W${String(w).padStart(2,"0")}`;
+  }
+  function initDefaults(){
+    state.theme   = state.theme   || "theme-adhd-calm";
+    state.section = state.section || "INDEX";
+    state.month   = state.month   || currentMonth();
+    state.week    = state.week    || currentWeek();
+    state.entries = state.entries || {};
+  }
+  initDefaults();
+  document.body.className = "";
+  document.body.classList.add(state.theme);
+
+  function getEntry(k, fallback){
+    const key = getKey();
+    if (!state.entries[key]) state.entries[key] = {};
+    return state.entries[key][k] ?? (fallback !== undefined ? fallback : "");
+  }
+  function setEntry(k, v){
+    const key = getKey();
+    if (!state.entries[key]) state.entries[key] = {};
+    state.entries[key][k] = v;
+    saveState();
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  }
+
+  function renderDateDisplay(){
+    const d = new Date();
+    document.getElementById("dateDisplay").textContent =
+      d.toLocaleDateString(undefined,{weekday:"long", month:"long", day:"numeric"});
+  }
+  renderDateDisplay();
+
+  function renderChips(){
+    const host = document.getElementById("sectionChips");
+    host.innerHTML = SECTIONS.map(s =>
+      `<div class="chip${state.section === s.key ? " active" : ""}" data-section="${s.key}">${s.label}</div>`
+    ).join("");
+    host.querySelectorAll(".chip").forEach(el => {
+      el.addEventListener("click", () => {
+        state.section = el.dataset.section;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+  function renderMonthDropdown(){
+    const host = document.getElementById("monthDropdown");
+    host.innerHTML = MONTHS.map(m =>
+      `<button class="dd-btn${state.month === m ? " active" : ""}" data-month="${m}">${m}</button>`
+    ).join("");
+    host.querySelectorAll(".dd-btn").forEach(el => {
+      el.addEventListener("click", () => {
+        state.month = el.dataset.month;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+  function renderWeekDropdown(){
+    const host = document.getElementById("weekDropdown");
+    host.innerHTML = WEEKS.map(w =>
+      `<button class="dd-btn${state.week === w ? " active" : ""}" data-week="${w}">${w}</button>`
+    ).join("");
+    host.querySelectorAll(".dd-btn").forEach(el => {
+      el.addEventListener("click", () => {
+        state.week = el.dataset.week;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderIndex(){
+    const items = SECTIONS.filter(s => s.key !== "INDEX");
+    const descs = {
+      TODAY: "Your one big thing today, nothing more",
+      BRAIN: "Dump every thought — you can sort later",
+      FITNESS: "Movement when you feel like it",
+      WELLNESS: "Tiny rituals, kind to yourself",
+      FINANCE: "Money without shame — gentle tracking",
+      PRODUCTIVITY: "One deep-work block a day",
+      TODO: "The stuff that's not today",
+      STUDY: "Notes without pressure",
+      GOAL: "Big dreams on a slow timeline",
+      PROJECT: "Long things broken into one-step bites",
+      CHORES: "Whenever — not a schedule",
+    };
+    const html = `
+      <div class="intro-card">
+        <div class="intro-label">2026 · Built For ADHD Brains</div>
+        <h2>One thing today. That's it. That's the whole planner.</h2>
+        <p>No streaks to break. No shame for missed days. Pick a section, do one small thing, close the tab. Your data saves quietly in this browser.</p>
+      </div>
+      <div class="index-grid">
+        ${items.map(s => `
+          <div class="index-card" data-section="${s.key}">
+            <div class="index-card-label">${s.key}</div>
+            <h3>${s.label}</h3>
+            <p>${descs[s.key] || ""}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    document.getElementById("zine").innerHTML = html;
+    document.querySelectorAll(".index-card").forEach(el => {
+      el.addEventListener("click", () => {
+        state.section = el.dataset.section;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderToday(){
+    const oneThing = getEntry("oneThing", "");
+    const oneThingDone = getEntry("oneThingDone", false);
+    const wins = getEntry("wins", []);
+    const energy = getEntry("energy", 0);
+    const streak = getEntry("streak", {});
+    const DAYS = ["M","T","W","T","F","S","S"];
+    const sectionLabel = SECTIONS.find(s => s.key === state.section)?.label || state.section;
+
+    const winsArr = Array.isArray(wins) ? wins : [];
+    const winsHtml = Array.from({length: 5}).map((_, i) => {
+      const item = winsArr[i] || {done:false, text:""};
+      return `<li>
+        <input type="checkbox" data-win="${i}" data-field="done" ${item.done?"checked":""}>
+        <input type="text" class="${item.done?"done":""}" data-win="${i}" data-field="text" value="${escapeHtml(item.text||"")}" placeholder="a tiny win...">
+      </li>`;
+    }).join("");
+
+    const streakObj = (typeof streak === "object" && streak) ? streak : {};
+    const streakHtml = DAYS.map((d,i) =>
+      `<div class="streak-day${streakObj[i]?" on":""}" data-day="${i}">${d}</div>`
+    ).join("");
+
+    const energyHtml = Array.from({length:5}).map((_,i) =>
+      `<div class="energy-cell${i < energy ? " on" : ""}" data-energy="${i+1}"></div>`
+    ).join("");
+
+    document.getElementById("zine").innerHTML = `
+      <div class="hero-card">
+        <div class="hero-label">${sectionLabel} · The One Thing</div>
+        <h1>Today, just one thing: <em>what will you do?</em></h1>
+        <input type="text" class="hero-input" id="oneThing" value="${escapeHtml(oneThing)}" placeholder="Write your one thing here...">
+        <div class="hero-done">
+          <button id="oneThingBtn" class="${oneThingDone ? "done" : ""}">${oneThingDone ? "\u2713 Done! You did it." : "Mark Done"}</button>
+          <div class="hero-hint">That's enough. Close the tab if you want.</div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="mega-card bg-1">
+          <div class="mega-label">Body Double Timer</div>
+          <div class="mega-title">Hyperfocus timer</div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <button class="timer-btn" data-timer="10">10 min</button>
+            <button class="timer-btn active" data-timer="25">25 min</button>
+            <button class="timer-btn" data-timer="45">45 min</button>
+            <button class="timer-btn" id="timerStart">Start</button>
+          </div>
+        </div>
+        <div class="mega-card bg-2">
+          <div class="mega-label">Bonus Round</div>
+          <div class="mega-title">Tiny wins, if you want</div>
+          <ul class="wins-list">${winsHtml}</ul>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="mega-card bg-3">
+          <div class="mega-label">Energy Today</div>
+          <div class="mega-title">How's your battery?</div>
+          <div class="energy-bar">${energyHtml}</div>
+          <div class="energy-labels">
+            <span>Flat</span><span>Low</span><span>Ok</span><span>Good</span><span>Hyper</span>
+          </div>
+        </div>
+        <div class="mega-card bg-4">
+          <div class="mega-label">This Week</div>
+          <div class="mega-title">Gentle streak · tap when you want</div>
+          <div class="streak-row">${streakHtml}</div>
+          <p style="margin-top:12px;font-size:13px;color:var(--muted);font-style:italic;">Missed a day? No shame. Just tap today.</p>
+        </div>
+      </div>
+    `;
+    bindToday();
+  }
+
+  function renderBrainDump(){
+    const brain = getEntry("brain", "");
+    const sectionLabel = SECTIONS.find(s => s.key === state.section)?.label || state.section;
+    document.getElementById("zine").innerHTML = `
+      <div class="hero-card">
+        <div class="hero-label">${sectionLabel}</div>
+        <h1>Get <em>everything</em> out of your head.</h1>
+        <p style="color:var(--muted);font-size:15px;margin-bottom:14px;">No structure. No categories. Just dump it. You can sort later (or not).</p>
+        <textarea class="brain-dump" id="brainDump" placeholder="Start typing whatever's in there...">${escapeHtml(brain)}</textarea>
+      </div>
+    `;
+    const ta = document.getElementById("brainDump");
+    ta.addEventListener("input", () => setEntry("brain", ta.value));
+  }
+
+  function renderGenericSection(){
+    const sectionLabel = SECTIONS.find(s => s.key === state.section)?.label || state.section;
+    const oneThing = getEntry("oneThing", "");
+    const wins = getEntry("wins", []);
+    const notes = getEntry("notes", "");
+
+    const winsArr = Array.isArray(wins) ? wins : [];
+    const winsHtml = Array.from({length: 5}).map((_, i) => {
+      const item = winsArr[i] || {done:false, text:""};
+      return `<li>
+        <input type="checkbox" data-win="${i}" data-field="done" ${item.done?"checked":""}>
+        <input type="text" class="${item.done?"done":""}" data-win="${i}" data-field="text" value="${escapeHtml(item.text||"")}" placeholder="a tiny ${sectionLabel.toLowerCase()} win...">
+      </li>`;
+    }).join("");
+
+    document.getElementById("zine").innerHTML = `
+      <div class="hero-card">
+        <div class="hero-label">${sectionLabel} · One Small Thing</div>
+        <h1>For ${sectionLabel.toLowerCase()}, just <em>one</em> thing.</h1>
+        <input type="text" class="hero-input" id="oneThing" value="${escapeHtml(oneThing)}" placeholder="One small thing for ${sectionLabel.toLowerCase()}...">
+      </div>
+      <div class="cards-grid">
+        <div class="mega-card bg-1">
+          <div class="mega-label">Bonus Round</div>
+          <div class="mega-title">Tiny wins for ${sectionLabel}</div>
+          <ul class="wins-list">${winsHtml}</ul>
+        </div>
+        <div class="mega-card bg-2">
+          <div class="mega-label">Notes</div>
+          <div class="mega-title">Thinking out loud</div>
+          <textarea class="brain-dump" id="notesArea" style="min-height:160px;" placeholder="Jot whatever. No pressure.">${escapeHtml(notes)}</textarea>
+        </div>
+      </div>
+    `;
+    bindToday();
+    const notesEl = document.getElementById("notesArea");
+    if (notesEl) notesEl.addEventListener("input", () => setEntry("notes", notesEl.value));
+  }
+
+  function bindToday(){
+    const oneThing = document.getElementById("oneThing");
+    if (oneThing) oneThing.addEventListener("input", () => setEntry("oneThing", oneThing.value));
+
+    const btn = document.getElementById("oneThingBtn");
+    if (btn) btn.addEventListener("click", () => {
+      const done = !getEntry("oneThingDone", false);
+      setEntry("oneThingDone", done);
+      btn.classList.toggle("done", done);
+      btn.textContent = done ? "\u2713 Done! You did it." : "Mark Done";
+    });
+
+    document.querySelectorAll("[data-win]").forEach(el => {
+      el.addEventListener("input", onWinChange);
+      el.addEventListener("change", onWinChange);
+    });
+    document.querySelectorAll("[data-day]").forEach(el => {
+      el.addEventListener("click", () => {
+        const i = parseInt(el.dataset.day, 10);
+        let streak = getEntry("streak"); if (typeof streak !== "object" || !streak) streak = {};
+        streak[i] = !streak[i];
+        setEntry("streak", streak);
+        el.classList.toggle("on", !!streak[i]);
+      });
+    });
+    document.querySelectorAll("[data-energy]").forEach(el => {
+      el.addEventListener("click", () => {
+        const val = parseInt(el.dataset.energy, 10);
+        const cur = getEntry("energy", 0);
+        const next = (val === cur) ? val - 1 : val;
+        setEntry("energy", next);
+        document.querySelectorAll("[data-energy]").forEach(c => {
+          c.classList.toggle("on", parseInt(c.dataset.energy,10) <= next);
+        });
+      });
+    });
+
+    let timerInterval = null;
+    let timerSeconds = 25 * 60;
+    function fmtTime(s){
+      const m = Math.floor(s/60);
+      const r = s % 60;
+      return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+    }
+    document.querySelectorAll("[data-timer]").forEach(el => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll("[data-timer]").forEach(c => c.classList.remove("active"));
+        el.classList.add("active");
+        timerSeconds = parseInt(el.dataset.timer, 10) * 60;
+        const disp = document.getElementById("timerDisplay");
+        if (disp) disp.textContent = fmtTime(timerSeconds);
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        const startBtn = document.getElementById("timerStart");
+        if (startBtn) startBtn.textContent = "Start";
+      });
+    });
+    const startBtn = document.getElementById("timerStart");
+    if (startBtn) startBtn.addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        startBtn.textContent = "Start";
+        return;
+      }
+      startBtn.textContent = "Pause";
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        const disp = document.getElementById("timerDisplay");
+        if (disp) disp.textContent = fmtTime(timerSeconds);
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          startBtn.textContent = "Done!";
+          if (disp) disp.textContent = "\u2713 Time!";
+        }
+      }, 1000);
+    });
+  }
+
+  function onWinChange(e){
+    const el = e.target;
+    const idx = parseInt(el.dataset.win, 10);
+    const field = el.dataset.field;
+    let wins = getEntry("wins"); if (!Array.isArray(wins)) wins = [];
+    if (!wins[idx]) wins[idx] = {done:false, text:""};
+    wins[idx][field] = (el.type === "checkbox") ? el.checked : el.value;
+    setEntry("wins", wins);
+    const row = el.closest("li");
+    const textEl = row.querySelector("input[type='text']");
+    if (field === "done") textEl.classList.toggle("done", el.checked);
+  }
+
+  document.querySelectorAll(".swatch").forEach(el => {
+    el.addEventListener("click", () => {
+      document.body.className = "";
+      document.body.classList.add(el.dataset.theme);
+      state.theme = el.dataset.theme;
+      saveState();
+      document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+      el.classList.add("active");
+    });
+  });
+
+  function renderAll() {
+    renderChips();
+    renderMonthDropdown();
+    renderWeekDropdown();
+    if (state.section === "INDEX") renderIndex();
+    else if (state.section === "TODAY") renderToday();
+    else if (state.section === "BRAIN") renderBrainDump();
+    else renderGenericSection();
+    document.querySelectorAll(".swatch").forEach(s => {
+      s.classList.toggle("active", s.dataset.theme === state.theme);
+    });
+  }
+  renderAll();
+</script>
+</body>
+</html>
